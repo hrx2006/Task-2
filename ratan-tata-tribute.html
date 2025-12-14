@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ratan Tata - A Tribute</title>
+    <style>
+        :root {
+            --primary-dark: #0a192f;
+            --secondary-indigo: #5e72e4;
+            --accent-blue: #6a8eff;
+            --light-text: #e6f1ff;
+            --muted-text: #8892b0;
+            --card-bg: rgba(23, 42, 79, 0.7);
+            --border-radius: 10px;
+            --transition-speed: 0.3s;
+            --shadow: 0 10px 30px -15px rgba(2, 12, 27, 0.7);
+            --glass-bg: rgba(23, 42, 79, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #1a2a6c 50%, var(--secondary-indigo) 100%);
+            color: var(--light-text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, var(--accent-blue), #a6b2ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--muted-text);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .hero-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow);
+            padding: 40px;
+            margin: 30px auto;
+            display: flex;
+            gap: 40px;
+            max-width: 900px;
+            transition: transform var(--transition-speed);
+        }
+
+        .hero-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .portrait {
+            flex: 1;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            min-width: 300px;
+            height: fit-content;
+        }
+
+        .portrait img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform var(--transition-speed);
+        }
+
+        .portrait img:hover {
+            transform: scale(1.03);
+        }
+
+        .intro {
+            flex: 1.5;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .intro h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--accent-blue);
+        }
+
+        .intro p {
+            margin-bottom: 20px;
+            color: var(--muted-text);
+        }
+
+        .featured-quote {
+            background: rgba(94, 114, 228, 0.15);
+            border-left: 4px solid var(--accent-blue);
+            padding: 20px;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        .featured-quote p {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .featured-quote cite {
+            display: block;
+            text-align: right;
+            font-weight: bold;
+            color: var(--accent-blue);
+        }
+
+        section {
+            margin: 60px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            display: inline-block;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--accent-blue);
+            border-radius: 2px;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--secondary-indigo);
+            left: 50%;
+            margin-left: -2px;
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+            width: 100%;
+        }
+
+        .timeline-item:nth-child(odd) {
+            padding-right: calc(50% + 30px);
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            padding-left: calc(50% + 30px);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent-blue);
+            box-shadow: 0 0 0 4px rgba(94, 114, 228, 0.3);
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+        }
+
+        .timeline-content {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: transform var(--transition-speed);
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+        }
+
+        .timeline-content h3 {
+            color: var(--accent-blue);
+            margin-bottom: 10px;
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .achievement-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: transform var(--transition-speed);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .achievement-card h3 {
+            color: var(--accent-blue);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .achievement-card h3::before {
+            content: '✓';
+            color: var(--accent-blue);
+            font-weight: bold;
+        }
+
+        .quotes-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .quote-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            margin: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .quote-text {
+            font-size: 1.4rem;
+            font-style: italic;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .quote-text::before,
+        .quote-text::after {
+            content: '"';
+            font-size: 3rem;
+            color: var(--secondary-indigo);
+            opacity: 0.3;
+            position: absolute;
+        }
+
+        .quote-text::before {
+            top: -20px;
+            left: -20px;
+        }
+
+        .quote-text::after {
+            bottom: -40px;
+            right: -20px;
+        }
+
+        .quote-author {
+            font-weight: bold;
+            color: var(--accent-blue);
+        }
+
+        .nav-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .nav-btn {
+            background: var(--glass-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--light-text);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all var(--transition-speed);
+            backdrop-filter: blur(12px);
+        }
+
+        .nav-btn:hover {
+            background: var(--secondary-indigo);
+            transform: scale(1.1);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--muted-text);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-card {
+                flex-direction: column;
+                padding: 30px;
+            }
+
+            .portrait {
+                min-width: 100%;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item:nth-child(odd),
+            .timeline-item:nth-child(even) {
+                padding: 0 0 0 60px;
+                text-align: left;
+            }
+
+            .timeline-dot {
+                left: 30px;
+            }
+
+            .quote-text {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .hero-card {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .quote-text {
+                font-size: 1rem;
+            }
+
+            .quote-text::before,
+            .quote-text::after {
+                font-size: 2rem;
+            }
+        }
+
+        a:focus,
+        button:focus {
+            outline: 2px dashed var(--accent-blue);
+            outline-offset: 2px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+
+            .hero-card,
+            .timeline-content,
+            .achievement-card,
+            .quote-card {
+                background: white;
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+
+            .nav-btn,
+            .nav-controls {
+                display: none;
+            }
+
+            h1,
+            h2,
+            h3 {
+                color: black;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Ratan Tata</h1>
+            <p class="subtitle">Industrialist • Philanthropist • Visionary Leader</p>
+        </header>
+
+        <div class="hero-card" role="region" aria-labelledby="hero-title">
+            <div class="portrait">
+                <img src="https://i.pinimg.com/736x/e1/5e/66/e15e66896cafbfde16d3ab75b4c87cd8.jpg" 
+                     alt="Ratan Tata speaking at the World Economic Forum in Davos 2013">
+            </div>
+            <div class="intro">
+                <h2 id="hero-title">A Humble Titan of Industry</h2>
+                <p>Ratan Naval Tata (born 28 December 1937) is an Indian industrialist, philanthropist, and former chairman of Tata Sons. He was chairman of the Tata Group from 1991 to 2012, and interim chairman from October 2016 to February 2017.</p>
+                <p>Known for his ethical leadership and humble demeanor, he transformed the Tata Group from a domestic Indian company into a global enterprise.</p>
+                
+                <div class="featured-quote">
+                    <p>"None can destroy iron, but its own rust can. Likewise, none can destroy a person, but his own mindset can."</p>
+                    <cite>— Ratan Tata</cite>
+                </div>
+            </div>
+        </div>
+
+        <section aria-labelledby="biography-heading">
+            <div class="section-header">
+                <h2 id="biography-heading">Biography</h2>
+            </div>
+            
+            <div class="timeline" role="feed" aria-label="Timeline of Ratan Tata's life">
+                <div class="timeline-item">
+                    <div class="timeline-dot" aria-hidden="true"></div>
+                    <div class="timeline-content">
+                        <h3>1937</h3>
+                        <p>Born on December 28 in Bombay (now Mumbai) to Naval Tata and Sooni Tata.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot" aria-hidden="true"></div>
+                    <div class="timeline-content">
+                        <h3>1962</h3>
+                        <p>Graduated with a degree in Architecture from Cornell University, Ithaca.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot" aria-hidden="true"></div>
+                    <div class="timeline-content">
+                        <h3>1967</h3>
+                        <p>Joined Tata Steel as an apprentice in Jamshedpur, beginning his Tata Group journey.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot" aria-hidden="true"></div>
+                    <div class="timeline-content">
+                        <h3>1991</h3>
+                        <p>Took over as Chairman of Tata Sons, leading one of India's largest business conglomerates.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot" aria-hidden="true"></div>
+                    <div class="timeline-content">
+                        <h3>2000s</h3>
+                        <p>Led major acquisitions including Tetley Tea, Jaguar Land Rover, and Corus Steel.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot" aria-hidden="true"></div>
+                    <div class="timeline-content">
+                        <h3>2012</h3>
+                        <p>Stepped down as Chairman but continued as Chairman Emeritus of the Tata Group.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section aria-labelledby="achievements-heading">
+            <div class="section-header">
+                <h2 id="achievements-heading">Major Achievements</h2>
+            </div>
+            
+            <div class="achievements-grid">
+                <div class="achievement-card" tabindex="0">
+                    <h3>Global Expansion</h3>
+                    <p>Transformed Tata Group from a domestic Indian company to a global multinational corporation with operations in over 100 countries.</p>
+                </div>
+                
+                <div class="achievement-card" tabindex="0">
+                    <h3>Strategic Acquisitions</h3>
+                    <p>Led acquisitions of iconic brands like Jaguar Land Rover, Tetley Tea, and Corus Steel, establishing Tata as a global player.</p>
+                </div>
+                
+                <div class="achievement-card" tabindex="0">
+                    <h3>Corporate Social Responsibility</h3>
+                    <p>Pioneered corporate philanthropy through Tata Trusts, contributing significantly to education, healthcare, and rural development.</p>
+                </div>
+                
+                <div class="achievement-card" tabindex="0">
+                    <h3>Ethical Leadership</h3>
+                    <p>Maintained the Tata Group's reputation for integrity and ethical business practices throughout challenging economic periods.</p>
+                </div>
+                
+                <div class="achievement-card" tabindex="0">
+                    <h3>Innovation Catalyst</h3>
+                    <p>Launched initiatives like the Tata Nano project to make car ownership accessible to middle-class families.</p>
+                </div>
+                
+                <div class="achievement-card" tabindex="0">
+                    <h3>National Recognition</h3>
+                    <p>Recipient of Padma Vibhushan (2008), India's second highest civilian honor, and numerous other prestigious awards.</p>
+                </div>
+            </div>
+        </section>
+
+        <section aria-labelledby="legacy-heading">
+            <div class="section-header">
+                <h2 id="legacy-heading">Legacy & Wisdom</h2>
+            </div>
+            
+            <div class="quotes-container" role="region" aria-label="Inspirational quotes by Ratan Tata">
+                <div class="quote-card" id="quote-1" aria-live="polite">
+                    <p class="quote-text">"I don't believe in brand endorsement. I believe in putting my own money where my mouth is."</p>
+                    <p class="quote-author">— On Authentic Leadership</p>
+                </div>
+                
+                <div class="quote-card" id="quote-2" aria-live="polite" style="display:none;">
+                    <p class="quote-text">"Business needs to be conducted ethically, with integrity and concern for all stakeholders, not just shareholders."</p>
+                    <p class="quote-author">— On Ethical Business Practices</p>
+                </div>
+                
+                <div class="quote-card" id="quote-3" aria-live="polite" style="display:none;">
+                    <p class="quote-text">"Power is not given to you. You have to take it. And to take it, you have to be ready to take responsibility."</p>
+                    <p class="quote-author">— On Leadership</p>
+                </div>
+                
+                <div class="nav-controls">
+                    <button class="nav-btn" id="prev-btn" aria-label="Previous quote">❮</button>
+                    <button class="nav-btn" id="next-btn" aria-label="Next quote">❯</button>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Tribute to Ratan Tata • Industrialist & Philanthropist</p>
+            <p>Designed & Developed by Harshawardhan Rathod | Educational Project</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const quotes = document.querySelectorAll('.quote-card');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            let currentIndex = 0;
+
+            quotes[currentIndex].style.display = 'block';
+
+            nextBtn.addEventListener('click', function() {
+                quotes[currentIndex].style.display = 'none';
+                currentIndex = (currentIndex + 1) % quotes.length;
+                quotes[currentIndex].style.display = 'block';
+            });
+
+            prevBtn.addEventListener('click', function() {
+                quotes[currentIndex].style.display = 'none';
+                currentIndex = (currentIndex - 1 + quotes.length) % quotes.length;
+                quotes[currentIndex].style.display = 'block';
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (document.activeElement.closest('.quotes-container')) {
+                    if (e.key === 'ArrowRight') {
+                        nextBtn.click();
+                    } else if (e.key === 'ArrowLeft') {
+                        prevBtn.click();
+                    }
+                }
+            });
+
+            const cards = document.querySelectorAll('.achievement-card, .timeline-content');
+            cards.forEach(card => {
+                card.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        this.click();
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
